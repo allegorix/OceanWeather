@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OceanWatch - Maritime Weather Alerts</title>
+    <meta name="description" content="Real-time ocean weather and satellite-based alerts for maritime operations.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Ambient Particles Layer -->
+        <canvas id="particles-canvas"></canvas>
+
+        <!-- Sidebar Dashboard -->
+        <aside class="dashboard glass-panel">
+            <div class="brand">
+                <i class="ph-fill ph-waves"></i>
+                <h1>OceanWatch</h1>
+            </div>
+
+            <div class="status-indicator">
+                <span class="pulse active"></span>
+                <p>System Online • Live Monitoring</p>
+            </div>
+
+            <div class="instructions">
+                <p>Tap anywhere on the ocean map to scan for weather anomalies and risk alerts.</p>
+            </div>
+
+            <div id="data-container" class="data-container hidden">
+                <div class="location-header">
+                    <h2>Target Region</h2>
+                    <p id="coords-display">Lat: 0.00, Lon: 0.00</p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <i class="ph ph-wind"></i>
+                        <div class="metric-info">
+                            <span class="label">Wind Speed</span>
+                            <span class="value" id="wind-speed">--</span>
+                            <span class="unit">m/s</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <i class="ph ph-thermometer"></i>
+                        <div class="metric-info">
+                            <span class="label">Temperature</span>
+                            <span class="value" id="temperature">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="alert-box" class="alert-box safe">
+                    <div class="alert-icon">
+                        <i class="ph-fill ph-check-circle" id="alert-icon-state"></i>
+                    </div>
+                    <div class="alert-content">
+                        <h3 id="alert-title">Conditions Optimal</h3>
+                        <p id="alert-desc">No severe weather detected.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Scanning region data...<br><small style="color:var(--text-muted);">(Connecting to NASA Satellites... this can take up to 60s)</small></p>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main id="map"></main>
+        
+        <!-- Global Alert Overlay for severe situations -->
+        <div id="global-alert" class="global-alert hidden">
+            <div class="global-alert-content glass-panel-danger">
+                <i class="ph-fill ph-warning-circle"></i>
+                <div class="global-text">
+                    <h2>CRITICAL ALERT DISPATCHED</h2>
+                    <p>Winds exceed 10 m/s threshold. Notification sent to registered vessels.</p>
+                </div>
+                <button id="dismiss-alert">Acknowledge</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
